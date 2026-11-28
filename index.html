@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Piloto · Prato na mesa</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>
+  :root {
+    --fundo: #ffffff;
+    --texto: #141414;
+    --suave: #6f6f6f;
+    --linha: #ececec;
+    --palco: #f6f5f3;
+    --botao: #141414;
+    --botao-texto: #ffffff;
+    --ok: #1f8a4c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .selo {
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--suave);
+    margin: 4px 0 12px;
+  }
+  .abas {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 -16px 12px;
+    padding: 0 16px 4px;
+    scrollbar-width: none;
+  }
+  .abas::-webkit-scrollbar { display: none; }
+  .abas button {
+    flex: none;
+    border: 1px solid var(--linha);
+    background: var(--fundo);
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    min-height: 40px;
+    cursor: pointer;
+  }
+  .abas button[aria-pressed="true"] {
+    background: var(--botao);
+    border-color: var(--botao);
+    color: var(--botao-texto);
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    margin: 4px 0 6px;
+    text-wrap: balance;
+  }
+  .medidas { color: var(--suave); font-size: 15px; margin: 0 0 14px; font-variant-numeric: tabular-nums; }
+  .palco {
+    position: relative;
+    background: var(--palco);
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+  }
+  model-viewer {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    --progress-bar-color: var(--botao);
+    --progress-bar-height: 3px;
+  }
+  .dica-girar {
+    position: absolute;
+    left: 0; right: 0; bottom: 10px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--suave);
+    pointer-events: none;
+  }
+  .botao-ra {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--botao);
+    color: var(--botao-texto);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    min-height: 56px;
+    cursor: pointer;
+  }
+  .botao-ra:active { opacity: .85; }
+  .botao-ra[hidden] { display: none; }
+  .aviso {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    font-size: 15px;
+    color: var(--suave);
+  }
+  .aviso[hidden] { display: none; }
+  .nota { color: var(--suave); font-size: 14px; margin: 14px 0 0; }
+  .numeros {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--suave);
+    font-variant-numeric: tabular-nums;
+  }
+  h2 { font-size: 17px; margin: 28px 0 4px; }
+  .explica { font-size: 14px; color: var(--suave); margin: 0 0 8px; }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li { border-top: 1px solid var(--linha); }
+  .lista li:last-child { border-bottom: 1px solid var(--linha); }
+  .lista label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 0;
+    min-height: 48px;
+    cursor: pointer;
+  }
+  .lista input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    accent-color: var(--ok);
+  }
+  .lista input:checked + span { color: var(--suave); text-decoration: line-through; }
+</style>
+</head>
+<body>
+<main>
+  <p class="selo">Piloto · cardápio em realidade aumentada</p>
+  <div class="abas" id="abas" hidden></div>
+
+  <h1 id="nome">Carregando…</h1>
+  <p class="medidas" id="medidas">&nbsp;</p>
+
+  <div class="palco">
+    <model-viewer id="visor"
+      alt="Prato em 3D"
+      ar
+      ar-modes="scene-viewer quick-look webxr"
+      ar-scale="fixed"
+      ar-placement="floor"
+      loading="eager"
+      camera-controls
+      touch-action="pan-y"
+      camera-orbit="0deg 58deg 105%"
+      min-camera-orbit="auto 8deg auto"
+      max-camera-orbit="auto 88deg auto"
+      environment-image="neutral"
+      tone-mapping="neutral"
+      shadow-intensity="1.1"
+      shadow-softness="0.9"
+      interaction-prompt="none">
+      <span slot="ar-button"></span>
+    </model-viewer>
+    <div class="dica-girar" id="dica">Arraste para girar</div>
+  </div>
+
+  <button class="botao-ra" id="botaoRA" hidden>Ver na minha mesa</button>
+  <p class="aviso" id="semRA" hidden>Este aparelho não abre a realidade aumentada. Abra este link no celular para ver o prato na mesa. Aqui dá para girar o 3D.</p>
+  <p class="aviso" id="falhaRA" hidden>A realidade aumentada não abriu neste celular. O 3D acima continua funcionando.</p>
+
+  <p class="nota" id="nota" hidden></p>
+  <div class="numeros" id="numeros"></div>
+
+  <h2>O que conferir</h2>
+  <p class="explica">Marque o que passou. Fica salvo neste celular, separado por prato.</p>
+  <ul class="lista" id="lista"></ul>
+</main>
+
+<script>
+  const CRITERIOS = [
+    ['apetite', 'O prato dá vontade de comer.'],
+    ['tamanho', 'O tamanho bate com a régua, com erro de até 1 cm.'],
+    ['firme', 'Fica parado na mesa enquanto ando em volta.'],
+    ['noite', 'Também fica parado na luz de um restaurante, à noite.'],
+    ['rapido', 'Abriu em poucos segundos no 4G.'],
+  ];
+
+  const visor = document.getElementById('visor');
+  const botaoRA = document.getElementById('botaoRA');
+  const el = id => document.getElementById(id);
+  let pratos = [];
+  let atual = null;
+  let inicioCarga = 0;
+
+  const cm = n => String(n).replace('.', ',') + ' cm';
+  const mb = n => String(n).replace('.', ',') + ' MB';
+
+  function guardar(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) {} }
+  function ler(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
+
+  function montarLista() {
+    const lista = el('lista');
+    lista.textContent = '';
+    for (const [id, texto] of CRITERIOS) {
+      const li = document.createElement('li');
+      const rotulo = document.createElement('label');
+      const caixa = document.createElement('input');
+      caixa.type = 'checkbox';
+      const chave = 'piloto:' + atual.id + ':' + id;
+      caixa.checked = ler(chave) === '1';
+      caixa.addEventListener('change', () => guardar(chave, caixa.checked ? '1' : '0'));
+      const span = document.createElement('span');
+      span.textContent = texto;
+      rotulo.append(caixa, span);
+      li.append(rotulo);
+      lista.append(li);
+    }
+  }
+
+  async function mostrar(prato) {
+    atual = prato;
+    for (const b of el('abas').children) b.setAttribute('aria-pressed', b.dataset.id === prato.id ? 'true' : 'false');
+    el('nome').textContent = prato.nome;
+    el('medidas').textContent = ' ';
+    el('numeros').textContent = '';
+    el('falhaRA').hidden = true;
+    el('nota').hidden = !prato.nota;
+    el('nota').textContent = prato.nota || '';
+    visor.setAttribute('alt', prato.nome + ' em 3D');
+    inicioCarga = performance.now();
+    visor.setAttribute('ios-src', 'modelos/' + prato.id + '.usdz');
+    visor.setAttribute('src', 'modelos/' + prato.id + '.glb');
+    montarLista();
+    try {
+      const r = await (await fetch('modelos/' + prato.id + '-relatorio.json', { cache: 'no-store' })).json();
+      if (atual !== prato) return;
+      el('medidas').textContent = cm(r.largura_cm) + ' de largura · ' + cm(r.altura_cm) + ' de altura · tamanho real';
+      prato.relatorio = r;
+      numeros();
+    } catch (e) {
+      el('medidas').textContent = 'Tamanho real';
+    }
+  }
+
+  function numeros(segundos) {
+    const partes = [];
+    if (segundos != null) partes.push('Abriu em ' + segundos.toFixed(1).replace('.', ',') + ' s');
+    const r = atual && atual.relatorio;
+    if (r) {
+      const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      partes.push('Arquivo: ' + mb(iphone ? r.usdz_mb : r.glb_mb));
+    }
+    const caixa = el('numeros');
+    caixa.textContent = '';
+    for (const p of partes) { const s = document.createElement('span'); s.textContent = p; caixa.append(s); }
+    if (segundos != null) caixa.dataset.abriu = segundos.toFixed(1);
+  }
+
+  visor.addEventListener('load', () => {
+    numeros((performance.now() - inicioCarga) / 1000);
+    const pode = visor.canActivateAR;
+    botaoRA.hidden = !pode;
+    el('semRA').hidden = pode;
+  });
+  visor.addEventListener('camera-change', e => { if (e.detail && e.detail.source === 'user-interaction') el('dica').hidden = true; });
+  visor.addEventListener('ar-status', e => { if (e.detail.status === 'failed') el('falhaRA').hidden = false; });
+  botaoRA.addEventListener('click', () => visor.activateAR());
+
+  (async () => {
+    try {
+      pratos = await (await fetch('modelos/pratos.json', { cache: 'no-store' })).json();
+    } catch (e) {
+      el('nome').textContent = 'Não achei a lista de pratos';
+      return;
+    }
+    if (!pratos.length) { el('nome').textContent = 'Nenhum prato ainda'; return; }
+    const abas = el('abas');
+    if (pratos.length > 1) {
+      abas.hidden = false;
+      for (const p of pratos) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.id = p.id;
+        b.textContent = p.nome;
+        b.addEventListener('click', () => mostrar(p));
+        abas.append(b);
+      }
+    }
+    const pedido = new URLSearchParams(location.search).get('prato');
+    mostrar(pratos.find(p => p.id === pedido) || pratos[pratos.length - 1]);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "altura_cm" : 4.4000000000000004,
+  "avisos" : [
+
+  ],
+  "corte_acima_da_mesa_mm" : 2,
+  "fotos" : 36,
+  "fotos_encaixadas" : 36,
+  "fotos_rejeitadas" : [
+
+  ],
+  "glb_mb" : 2.9100000000000001,
+  "largura_cm" : 28,
+  "largura_informada_cm" : 28,
+  "metros_por_unidade_do_motor" : 0.33986359834671021,
+  "prato" : "prato-teste",
+  "profundidade_cm" : 28,
+  "ruido_da_mesa_mm" : 0.080000000000000002,
+  "tempo_segundos" : 93,
+  "triangulos" : 50720,
+  "usdz_conferencia_apple" : "aprovado",
+  "usdz_mb" : 2.5299999999999998,
+  "vertices" : 28296
+}
