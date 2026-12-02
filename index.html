@@ -109,6 +109,22 @@
   }
   .botao-ra:active { opacity: .85; }
   .botao-ra[hidden] { display: none; }
+  .como { margin: 12px 2px 0; font-size: 14px; color: var(--suave); }
+  .como[hidden], .ajuda[hidden] { display: none; }
+  .ajuda { margin: 10px 2px 0; font-size: 14px; }
+  .ajuda summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  .ajuda summary::-webkit-details-marker { display: none; }
+  .ajuda summary::after { content: "+"; margin-left: auto; font-size: 20px; font-weight: 400; color: var(--suave); }
+  .ajuda[open] summary::after { content: "–"; }
+  .ajuda ul { margin: 0 0 6px; padding-left: 20px; color: var(--suave); }
+  .ajuda li { margin: 0 0 8px; }
   .aviso {
     margin: 14px 0 0;
     padding: 12px 14px;
@@ -183,6 +199,16 @@
   </div>
 
   <button class="botao-ra" id="botaoRA" hidden>Ver na minha mesa</button>
+  <p class="como" id="comoRA" hidden>Aponte para o meio da mesa, a uns dois palmos de distância, e mova o celular devagar de um lado para o outro. O prato fica transparente enquanto o celular procura a mesa e pousa quando acha.</p>
+  <details class="ajuda" id="ajudaRA" hidden>
+    <summary>O prato ficou transparente e não pousou?</summary>
+    <ul>
+      <li>Afaste o celular. Ele precisa enxergar um bom pedaço da mesa, não só o ponto logo abaixo.</li>
+      <li>Mova o celular de lado, uns dois palmos para cada lado. Girar no lugar não ajuda.</li>
+      <li>Acenda mais luz. No escuro a câmera não acha a mesa.</li>
+      <li>Mesa lisa, branca ou de vidro é a mais difícil. Deixe por perto algo com desenho: o cardápio, um guardanapo, os talheres.</li>
+    </ul>
+  </details>
   <p class="aviso" id="semRA" hidden>Este aparelho não abre a realidade aumentada. Abra este link no celular para ver o prato na mesa. Aqui dá para girar o 3D.</p>
   <p class="aviso" id="falhaRA" hidden>A realidade aumentada não abriu neste celular. O 3D acima continua funcionando.</p>
 
@@ -278,6 +304,8 @@
     numeros((performance.now() - inicioCarga) / 1000);
     const pode = visor.canActivateAR;
     botaoRA.hidden = !pode;
+    el('comoRA').hidden = !pode;
+    el('ajudaRA').hidden = !pode;
     el('semRA').hidden = pode;
   });
   visor.addEventListener('camera-change', e => { if (e.detail && e.detail.source === 'user-interaction') el('dica').hidden = true; });
